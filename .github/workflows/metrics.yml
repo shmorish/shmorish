@@ -28,7 +28,7 @@ jobs:
           # Weight languages by commits across every repo contributed to,
           # including other owners' repos (each repo counts as its primary language).
           languages: commits
-          languages-exclude: CSS
+          languages-exclude: CSS,HTML
 
       - name: Commit terminal.svg
         run: |
