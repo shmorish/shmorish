@@ -16,19 +16,19 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Generate terminal.svg
-        uses: shmorish/profile-metrics@v1.0.0
-        env:
+        uses: shmorish/profile-metrics@v1.1.0
+        with:
           # METRICS_TOKEN (PAT) counts private contributions; the built-in
           # token sees public data only.
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
-          METRICS_USER: shmorish
+          token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          user: shmorish
           # Panes are balanced by line count: 14 left, 13 right.
-          METRICS_TERMINAL: profile,languages | activity,repositories
-          METRICS_ACTIVITY: commits,prs,reviews,issues
+          terminal: profile,languages | activity,repositories
+          activity: commits,prs,reviews,issues
           # Weight languages by commits across every repo contributed to,
           # including other owners' repos (each repo counts as its primary language).
-          METRICS_LANGUAGES: commits
-          METRICS_LANGUAGES_EXCLUDE: CSS
+          languages: commits
+          languages-exclude: CSS
 
       - name: Commit terminal.svg
         run: |
