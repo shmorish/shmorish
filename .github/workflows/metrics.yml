@@ -13,17 +13,23 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       - name: Check out the generator
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           repository: Ishi-eenn/profile-metrics
           path: generator
 
       - name: Generate terminal.svg
         working-directory: generator
-        run: npm ci && npm start
+        run: |
+          # The generator has no exclude option, so patch CSS out of the language
+          # totals. grep fails the job if upstream changes this line.
+          sed -i 's/if (!lang) continue;/if (!lang || lang.name === "CSS") continue;/' src/features/languages/fetch.ts
+          grep -qF 'lang.name === "CSS"' src/features/languages/fetch.ts
+          npm ci
+          npm start
         env:
           # METRICS_TOKEN (PAT) counts private contributions; the built-in
           # token sees public data only.
