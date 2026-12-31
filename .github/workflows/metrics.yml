@@ -1,5 +1,3 @@
-# Renders assets/terminal.svg with shmorish/profile-metrics (fork of Ishi-eenn's) and commits
-# it back to this repo, where the README picks it up by relative path.
 name: Metrics
 
 on:
@@ -18,15 +16,11 @@ jobs:
       - name: Generate terminal.svg
         uses: shmorish/profile-metrics@v1.1.0
         with:
-          # METRICS_TOKEN (PAT) counts private contributions; the built-in
-          # token sees public data only.
+          # METRICS_TOKEN (PAT) is needed to count private contributions.
           token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           user: shmorish
-          # Panes are balanced by line count: 14 left, 13 right.
           terminal: profile,languages | activity,repositories
           activity: commits,prs,reviews,issues
-          # Weight languages by commits across every repo contributed to,
-          # including other owners' repos (each repo counts as its primary language).
           languages: commits
           languages-exclude: CSS,HTML
 
